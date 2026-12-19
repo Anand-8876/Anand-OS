@@ -12,7 +12,7 @@ Built with React, TypeScript and Zustand. Vite for the frontend, Vercel serverle
 - Keyboard shortcuts: `Ctrl+Alt+T` opens the terminal, `Ctrl+Alt+L` locks the screen
 
 **Shell (`src/shell/shell.ts`)**
-- 40+ commands: `ls cd pwd cat echo mkdir touch rm mv cp tree find grep wc head sort uniq ps kill open apps history neofetch theme …`
+- 35+ commands: `ls cd pwd cat echo mkdir touch rm mv cp tree find grep wc head sort uniq ps kill open apps history neofetch theme …`
 - Pipes (`|`) and output redirection (`>`, `>>`)
 - Works on the same virtual file system as the Files app
 
