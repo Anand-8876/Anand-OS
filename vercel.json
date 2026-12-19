@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/assistant.ts": { "maxDuration": 60 },
+    "api/guestbook.ts": { "maxDuration": 10 }
+  }
+}
