@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { clientKey, hasRedis, json, rateLimit, redis, sameOrigin } from './_lib'
+import { clientKey, hasRedis, json, rateLimit, redis, sameOrigin } from './_lib.js'
 
 const KEY = 'guestbook:entries'
 const KEEP = 200

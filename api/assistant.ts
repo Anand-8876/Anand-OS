@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk'
-import { clientKey, json, rateLimit, sameOrigin } from './_lib'
-import { SYSTEM_PROMPT, TOOLS } from './_assistant'
+import { clientKey, json, rateLimit, sameOrigin } from './_lib.js'
+import { SYSTEM_PROMPT, TOOLS } from './_assistant.js'
 
 const client = new Anthropic()
 const MODEL = process.env.ASSISTANT_MODEL || 'claude-opus-5-5'
