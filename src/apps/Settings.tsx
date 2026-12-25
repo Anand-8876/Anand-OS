@@ -68,7 +68,7 @@ export function Settings() {
           </button>
         </div>
         <p className="muted small settings-foot">
-          AnandOS 0.3.0 · Browser edition
+          AnandOS 0.5.0 · Browser edition
           <br />
           Files live in IndexedDB; windows and settings in localStorage. No tracking.
         </p>

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { allApps } from '../kernel/registry'
 import { useOs } from '../kernel/os'
 import { openPath } from '../kernel/launch'
-import { installedApps } from '../kernel/sandbox'
+import { installedApps } from '../kernel/packages'
 import { useFs } from '../fs/vfs'
 import { Icon } from './Icon'
 import { GAMES, PROJECTS, openShortcut } from '../kernel/shortcuts'
@@ -21,8 +21,8 @@ export function Launcher({ onClose }: { onClose: () => void }) {
       .filter((a) => !a.hidden && match(a.title))
       .map((a) => ({ key: a.id, icon: a.icon, title: a.title, sandboxed: false, open: () => useOs.getState().launch(a.id) }))
     const installed: Entry[] = installedApps(root)
-      .filter((a) => match(a.manifest.title))
-      .map((a) => ({ key: a.path, icon: a.manifest.icon, title: a.manifest.title, sandboxed: true, open: () => openPath(a.path) }))
+      .filter((a) => match(a.manifest.name))
+      .map((a) => ({ key: a.path, icon: a.manifest.icon, title: a.manifest.name, sandboxed: true, open: () => openPath(a.path) }))
     return { system, installed }
   }, [query, root])
 

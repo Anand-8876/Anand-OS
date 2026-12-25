@@ -273,7 +273,7 @@ export const commands: Record<string, Command> = {
   uname: {
     desc: 'system information',
     usage: 'uname [-a]',
-    run: (args) => (args.includes('-a') ? 'AnandOS 0.3.0 web-x86_64 React/18 Vite' : 'AnandOS'),
+    run: (args) => (args.includes('-a') ? 'AnandOS 0.5.0 web-x86_64 React/18 Vite' : 'AnandOS'),
   },
   neofetch: {
     desc: 'show system summary',
@@ -284,7 +284,7 @@ export const commands: Record<string, Command> = {
       const info = [
         'anand@anandos',
         '-------------',
-        'OS: AnandOS 0.3.0',
+        'OS: AnandOS 0.5.0',
         `Kernel: React 18`,
         `Uptime: ${uptime()}`,
         `Processes: ${windows.length}`,
@@ -355,10 +355,11 @@ export const commands: Record<string, Command> = {
     run: (args, _s, env) => {
       if (!args[0]) {
         const apps = installedApps(fs().root)
-        return 'Installed apps (~/Apps):\n' + apps.map((a) => `  ${a.manifest.icon} ${basename(a.path).padEnd(26)} [${a.manifest.permissions.join(', ') || 'none'}]`).join('\n')
+        return 'Installed apps (~/Apps):\n' + apps.map((a) => `  ${a.manifest.name.padEnd(18)} ${basename(a.path).padEnd(26)} [${a.manifest.permissions.join(', ') || 'none'}]`).join('\n')
       }
-      const path = resolve(env, args[0].endsWith('.app.html') || args[0].includes('/') ? args[0] : `~/Apps/${args[0]}.app.html`)
-      if (!path.endsWith('.app.html')) throw new ShellError('only *.app.html files can be run')
+      const named = installedApps(fs().root).find((a) => a.id === args[0])
+      const path = named ? named.path : resolve(env, args[0].includes('/') || args[0].endsWith('.app.html') ? args[0] : `~/Apps/${args[0]}.app.html`)
+      if (!named && !path.endsWith('.app.html') && !path.endsWith('.app')) throw new ShellError('only installed apps, *.app folders and *.app.html files can be run')
       if (!openPath(path)) throw new FsError(`${args[0]}: no such app`)
       return ''
     },

@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { useOs } from '../kernel/os'
 import { allApps } from '../kernel/registry'
 import { openPath } from '../kernel/launch'
-import { installedApps } from '../kernel/sandbox'
+import { installedApps } from '../kernel/packages'
+import { ConsentDialog } from './ConsentDialog'
 import { HOME, join, uniqueName, useFs } from '../fs/vfs'
 import { getWallpaper } from '../kernel/theme'
 import { Window } from './Window'
@@ -22,7 +23,7 @@ type Menu = { x: number; y: number } | null
 type Overlay = 'launcher' | 'palette' | 'notifications' | null
 
 export const fileIcon = (name: string, isDir: boolean) =>
-  isDir ? 'folder' : name.endsWith('.url') ? 'link' : name.endsWith('.app.html') ? 'package' : 'file'
+  isDir ? (name.endsWith('.app') ? 'package' : 'folder') : name.endsWith('.zip') ? 'package' : name.endsWith('.url') ? 'link' : name.endsWith('.app.html') ? 'package' : 'file'
 
 function safeList() {
   try {
@@ -57,7 +58,7 @@ function TopBar() {
         <span className="hide-sm">{procs} {procs === 1 ? 'PROCESS' : 'PROCESSES'}</span>
       </span>
       <span className="topbar-brand">
-        ANANDOS <span className="rose">v0.4.0</span>
+        ANANDOS <span className="rose">v0.5.0</span>
       </span>
     </header>
   )
@@ -104,7 +105,7 @@ export function Desktop() {
     ...allApps()
       .filter((a) => a.onDesktop)
       .map((a) => ({ key: `app:${a.id}`, appId: a.id, icon: a.icon, label: a.title, badge: '', path: null as string | null, isDir: false, open: () => useOs.getState().launch(a.id) })),
-    ...sandboxed.map((a) => ({ key: a.path, appId: '', icon: a.manifest.icon, label: a.manifest.title, badge: 'lock', path: null, isDir: false, open: () => openPath(a.path) })),
+    ...sandboxed.map((a) => ({ key: a.path, appId: '', icon: a.manifest.icon, label: a.manifest.name, badge: 'lock', path: null, isDir: false, open: () => openPath(a.path) })),
     ...[...PROJECTS, ...GAMES].map((s) => ({
       key: `sc:${s.id}`,
       appId: s.appId ?? '',
@@ -247,6 +248,7 @@ export function Desktop() {
       {overlay === 'palette' && <CommandPalette onClose={() => setOverlay(null)} />}
       {overlay === 'notifications' && <NotificationCenter onClose={() => setOverlay(null)} />}
       <Taskbar overlay={overlay} onToggle={(o) => setOverlay((cur) => (cur === o ? null : o))} />
+      <ConsentDialog />
     </div>
   )
 }

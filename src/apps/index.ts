@@ -8,6 +8,7 @@ import { Editor } from './Editor'
 import { Files } from './Files'
 import { Mines } from './Mines'
 import { Snake } from './Snake'
+import { Store } from './Store'
 import { SandboxHost } from './SandboxHost'
 import { Settings } from './Settings'
 import { TaskManager } from './TaskManager'
@@ -20,6 +21,7 @@ export function installApps() {
     { id: 'files', title: 'Files', icon: 'folder', component: Files, width: 760, height: 480, onDesktop: true },
     { id: 'terminal', title: 'Terminal', icon: 'terminal', component: Terminal, width: 700, height: 440, onDesktop: true },
     { id: 'browser', title: 'Browser', icon: 'globe', component: Browser, width: 1000, height: 640, onDesktop: true },
+    { id: 'store', title: 'App Store', icon: 'store', component: Store, width: 860, height: 600, singleton: true, onDesktop: true },
     { id: 'guestbook', title: 'Guestbook', icon: 'book', component: Guestbook, width: 560, height: 620, singleton: true, onDesktop: true },
     { id: 'editor', title: 'Text Editor', icon: 'file', component: Editor, width: 700, height: 480 },
     { id: 'taskmgr', title: 'Task Manager', icon: 'activity', component: TaskManager, width: 620, height: 420, singleton: true },

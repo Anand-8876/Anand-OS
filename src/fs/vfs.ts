@@ -15,6 +15,15 @@ export class FsError extends Error {}
 const file = (content: string): FileNode => ({ type: 'file', content, modified: Date.now() })
 const dir = (children: Record<string, FsNode> = {}): DirNode => ({ type: 'dir', children, modified: Date.now() })
 
+// Built-in apps you uninstalled, so boot does not put them back.
+const removedApps = (): string[] => {
+  try {
+    return JSON.parse(localStorage.getItem('anandos-removed-apps') ?? '[]')
+  } catch {
+    return []
+  }
+}
+
 const seedAppsDir = () =>
   dir(Object.fromEntries(Object.entries(APP_SOURCES).map(([name, src]) => [name, file(src)])))
 
@@ -26,7 +35,9 @@ function ensureDefaults(root: DirNode): DirNode {
     else if (apps.type === 'dir')
       for (const [name, src] of Object.entries(APP_SOURCES)) {
         const existing = apps.children[name]
-        if (!existing) apps.children[name] = file(src)
+        if (!existing) {
+          if (!removedApps().includes(name)) apps.children[name] = file(src)
+        }
         else if (existing.type === 'file')
           existing.content = existing.content.replace('content="🗒️"', 'content="notes"').replace('content="🧪"', 'content="flask"')
       }
@@ -117,6 +128,8 @@ type FsState = {
   remove: (path: string, recursive?: boolean) => void
   move: (from: string, to: string) => void
   copy: (from: string, to: string) => void
+  /** Replace the folder at `path` with these files (relative paths) in one step. */
+  putTree: (path: string, files: Record<string, string>) => void
   reset: () => Promise<void>
 }
 
@@ -232,6 +245,27 @@ export const useFs = create<FsState>((set, get) => ({
       if (destParent.children[basename(dest)]?.type === 'dir') throw new FsError(`${dest}: already exists`)
       destParent.children[basename(dest)] = { ...structuredClone(src), modified: Date.now() }
       destParent.modified = Date.now()
+    })
+  },
+
+  putTree: (path, files) => {
+    if (path === '/' || path === HOME) throw new FsError(`${path}: refusing to replace a protected directory`)
+    mutate((root) => {
+      const parent = parentDir(root, path)
+      const folder = dir()
+      for (const [rel, content] of Object.entries(files)) {
+        const parts = segments(rel)
+        let node = folder
+        for (const seg of parts.slice(0, -1)) {
+          const next: FsNode = node.children[seg] ?? dir()
+          if (next.type !== 'dir') throw new FsError(`${rel}: a file is in the way`)
+          node.children[seg] = next
+          node = next
+        }
+        node.children[parts[parts.length - 1]] = file(content)
+      }
+      parent.children[basename(path)] = folder
+      parent.modified = Date.now()
     })
   },
 

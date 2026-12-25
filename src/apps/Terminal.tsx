@@ -23,7 +23,7 @@ function renderText(text: string) {
 
 type Line = { kind: 'in' | 'out' | 'err'; text: string; cwd?: string }
 
-const BANNER: Line = { kind: 'out', text: 'AnandOS shell 0.3.0 — type `help` for commands, `run` for sandboxed apps.' }
+const BANNER: Line = { kind: 'out', text: 'AnandOS shell 0.5.0 — type `help` for commands, `pkg` to install apps.' }
 
 export function Terminal({ pid, args }: AppProps) {
   const [lines, setLines] = useState<Line[]>([BANNER])

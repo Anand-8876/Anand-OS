@@ -3,7 +3,7 @@ import { allApps } from '../kernel/registry'
 import { useOs } from '../kernel/os'
 import { openPath } from '../kernel/launch'
 import { notify } from '../kernel/notify'
-import { installedApps } from '../kernel/sandbox'
+import { installedApps } from '../kernel/packages'
 import { WALLPAPERS } from '../kernel/theme'
 import { HOME, join, prettyPath, useFs, type FsNode } from '../fs/vfs'
 import { runLine } from '../shell/shell'
@@ -64,7 +64,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
       key: `sbx:${a.path}`,
       group: 'Apps',
       icon: a.manifest.icon,
-      label: a.manifest.title,
+      label: a.manifest.name,
       hint: 'sandboxed',
       run: () => openPath(a.path),
     }))
